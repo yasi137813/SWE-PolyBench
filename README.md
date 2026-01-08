@@ -49,6 +49,34 @@ A sample run command to evaluate model generated patches (from root directory of
 ```sh
 python3 src/poly_bench_evaluation/run_evaluation.py --dataset-path AmazonScience/SWE-PolyBench --result-path ./eval_logs/ --num-threads 9 --repo-path ~/repos --delete-image --predictions-path ./model_generated_predictions.jsonl --skip-existing
 ```
+
+## Linting and Code Quality
+
+This project uses several tools to maintain code quality and consistency:
+
+- **black**: Code formatter with line-length set to 100
+- **isort**: Import sorter configured to work with black
+- **mypy**: Static type checker
+
+To install the linting tools:
+```sh
+pip install black isort mypy
+```
+
+To run the linting tools:
+```sh
+# Format code with black
+black src/ test/
+
+# Sort imports with isort
+isort src/ test/
+
+# Check types with mypy
+mypy src/
+```
+
+All linting configurations can be found in `pyproject.toml`.
+
 ## Results
 
 The instance level results of each instance will be stored in `--result-path`. Instance level results include the list of passing tests and failing tests. The combined result will be outputted in the root directory `./result.json` file. In the terminal, the pass rate alongside the total number of "resolved" instances will also be printed.
